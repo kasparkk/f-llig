@@ -26,7 +26,7 @@
     --line-soft: #e4e8ee;
     --ink: #14171d;
     --ink-soft: #565e6b;
-    --ink-faint: #8b94a1;
+    --ink-faint: #5f6774; /* mind. 4,5:1 auf --bg (WCAG AA), lesbar in der Sonne */
     --accent: #15706a;
     --accent-ink: #ffffff;
     --accent-soft: #dcecea;
@@ -49,7 +49,7 @@
       --line-soft: #262c35;
       --ink: #e8eaef;
       --ink-soft: #9aa3b1;
-      --ink-faint: #666f7d;
+      --ink-faint: #8a93a1; /* mind. 4,5:1 auf allen dunklen Flaechen */
       --accent: #57c7bb;
       --accent-ink: #10201e;
       --accent-soft: #1e3b38;
@@ -72,7 +72,7 @@
     --line-soft: #262c35;
     --ink: #e8eaef;
     --ink-soft: #9aa3b1;
-    --ink-faint: #666f7d;
+    --ink-faint: #8a93a1; /* mind. 4,5:1 auf allen dunklen Flaechen */
     --accent: #57c7bb;
     --accent-ink: #10201e;
     --accent-soft: #1e3b38;
@@ -356,6 +356,7 @@
     font-size: 0.88rem;
     font-weight: 500;
     padding: 8px 16px;
+    min-height: 48px; /* Tippflaeche mind. 48 px */
     border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
@@ -776,7 +777,7 @@
   .quickdates {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 8px;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid var(--line-soft);
@@ -794,7 +795,8 @@
     background: transparent;
     color: var(--ink-soft);
     border-radius: 999px;
-    padding: 4px 11px;
+    padding: 4px 14px;
+    min-height: 48px; /* Tippflaeche mind. 48 px */
     font: inherit;
     font-size: 0.78rem;
     cursor: pointer;
@@ -1395,6 +1397,9 @@
 
   /* ---------- Leerzustand ---------- */
 
+  /* Platz für die Liste freihalten, bis das Skript sie gefüllt hat: sonst springt die Seite beim Laden */
+  #list:empty { min-height: 185px; }
+
   .empty {
     text-align: center;
     padding: 40px 20px;
@@ -1417,7 +1422,6 @@
     display: inline-block;
     margin-top: 6px;
     font-variant-numeric: tabular-nums;
-    opacity: 0.75;
   }
 
   .foot {
@@ -1428,6 +1432,18 @@
     border-top: 1px solid var(--line-soft);
     padding-top: 14px;
   }
+
+  /* Kleine Zeilen-Knöpfe: unsichtbare 48-px-Tippfläche, die Zeile bleibt so kompakt wie bisher */
+  .task__check, .task__write, .task__edit, .task__del { position: relative; }
+  .task__check::before, .task__write::before, .task__edit::before, .task__del::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 48px; height: 48px;
+    transform: translate(-50%, -50%);
+  }
+  /* Tippflaechen mind. 48 px: fällig wird vor allem auf dem Handy benutzt */
+  .btn, .seg, .tpl, .copybtn, .add__submit, .noteadd__btn { min-height: 48px; }
 </style>
 </head>
 <body>
